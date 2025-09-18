@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Guestbook</h1>
+
+  {% if entries and entries|length > 0 %}
+    <ul>
+      {% for entry in entries %}
+        <li><strong>{{ entry.name }}</strong> signed at {{ entry.time }}</li>
+      {% endfor %}
+    </ul>
+    <form method="post" action="{{ url_for('clear') }}" onsubmit="return confirm('Clear all names?');">
+      <button type="submit">Clear All</button>
+    </form>
+  {% else %}
+    <p>No entries yet. Be the first on the <a href="{{ url_for('sign') }}">Sign</a> page!</p>
+  {% endif %}
+{% endblock %}
